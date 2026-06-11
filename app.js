@@ -6,40 +6,44 @@ const performance = {
 
 const apps = [
   {
-    name: "YolkFit",
-    logo: "YF",
+    name: "TINBO Quest",
+    logo: "TQ",
     users: "412K",
     installs: "84K",
+    retention: "41%",
     impressions: "12.6M",
     revenue: "$72.4K",
     ecpm: "$5.75",
     rpu: "$0.176",
   },
   {
-    name: "NestBudget",
-    logo: "NB",
+    name: "TINBO Match",
+    logo: "TM",
     users: "338K",
     installs: "71K",
+    retention: "37%",
     impressions: "10.9M",
     revenue: "$48.9K",
     ecpm: "$4.49",
     rpu: "$0.145",
   },
   {
-    name: "FlockNotes",
-    logo: "FN",
+    name: "TINBO Play",
+    logo: "TP",
     users: "291K",
     installs: "62K",
+    retention: "34%",
     impressions: "9.4M",
     revenue: "$36.2K",
     ecpm: "$3.85",
     rpu: "$0.124",
   },
   {
-    name: "SunnyTasks",
-    logo: "ST",
+    name: "TINBO Slots",
+    logo: "TS",
     users: "239K",
     installs: "69K",
+    retention: "31%",
     impressions: "9.9M",
     revenue: "$27.1K",
     ecpm: "$2.74",
@@ -96,6 +100,7 @@ function renderApps() {
           </div>
           <div class="app-kpis" aria-label="Метрики приложения ${app.name}">
             <span>${app.impressions}</span>
+            <span>Ret ${app.retention}</span>
             <span>eCPM ${app.ecpm}</span>
             <span>RPU ${app.rpu}</span>
           </div>
@@ -179,8 +184,8 @@ function drawChart(width, height) {
   const revenuePoints = mapSeries(performance.revenue, revenueMin, revenueMax, width, height, padding);
 
   const fill = ctx.createLinearGradient(0, padding.top, 0, height - padding.bottom);
-  fill.addColorStop(0, "rgba(46, 111, 158, 0.2)");
-  fill.addColorStop(1, "rgba(46, 111, 158, 0)");
+  fill.addColorStop(0, "rgba(77, 141, 255, 0.24)");
+  fill.addColorStop(1, "rgba(77, 141, 255, 0)");
 
   ctx.beginPath();
   ctx.moveTo(impressionPoints[0].x, height - padding.bottom);
@@ -190,11 +195,11 @@ function drawChart(width, height) {
   ctx.fillStyle = fill;
   ctx.fill();
 
-  drawLine(revenuePoints, "#23845f", 2.5, [6, 6]);
-  drawLine(impressionPoints, "#2e6f9e", 3);
+  drawLine(revenuePoints, "#48d597", 2.5, [6, 6]);
+  drawLine(impressionPoints, "#4d8dff", 3);
 
   ctx.font = "700 12px Inter, ui-sans-serif, system-ui";
-  ctx.fillStyle = "#66737b";
+  ctx.fillStyle = "#8995a7";
   ctx.textAlign = "center";
   performance.labels.forEach((label, index) => {
     const x = padding.left + (plotWidth / (performance.labels.length - 1)) * index;
@@ -216,7 +221,7 @@ function drawChart(width, height) {
     ctx.fillStyle = "#ffffff";
     ctx.fill();
     ctx.lineWidth = 3;
-    ctx.strokeStyle = "#2e6f9e";
+    ctx.strokeStyle = "#4d8dff";
     ctx.stroke();
   });
 }
