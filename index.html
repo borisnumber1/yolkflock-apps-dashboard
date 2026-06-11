@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YolkFlock Apps Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="Основная навигация">
+        <a class="brand" href="#" aria-label="YolkFlock">
+          <span class="brand-mark">YF</span>
+          <span>YolkFlock</span>
+        </a>
+        <nav class="rail-nav">
+          <a class="nav-item active" href="#" aria-current="page" title="Обзор">
+            <span aria-hidden="true">⌂</span>
+            <span>Обзор</span>
+          </a>
+          <a class="nav-item" href="#" title="Приложения">
+            <span aria-hidden="true">▦</span>
+            <span>Apps</span>
+          </a>
+          <a class="nav-item" href="#" title="Доход">
+            <span aria-hidden="true">$</span>
+            <span>Доход</span>
+          </a>
+          <a class="nav-item" href="#" title="Трафик">
+            <span aria-hidden="true">↗</span>
+            <span>Трафик</span>
+          </a>
+        </nav>
+        <button class="icon-button rail-settings" type="button" aria-label="Настройки" title="Настройки">
+          ⚙
+        </button>
+      </aside>
+
+      <main class="dashboard">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">YolkFlock Apps</p>
+            <h1>Реклама и аудитория</h1>
+          </div>
+          <div class="topbar-actions">
+            <div class="segmented-control date-range" role="tablist" aria-label="Период">
+              <button type="button">7д</button>
+              <button class="active" type="button">30д</button>
+            </div>
+            <button class="icon-button" type="button" aria-label="Экспорт" title="Экспорт">⇩</button>
+          </div>
+        </header>
+
+        <section class="summary-grid" aria-label="Ключевые показатели">
+          <article class="metric-card accent-green">
+            <div class="metric-card-top">
+              <span class="metric-icon" aria-hidden="true">↗</span>
+              <span class="metric-change positive">+18.4%</span>
+            </div>
+            <p class="metric-label">Доход от рекламы</p>
+            <strong>$184.6K</strong>
+            <span class="metric-note">AdMob, Unity Ads, ironSource</span>
+          </article>
+          <article class="metric-card accent-amber">
+            <div class="metric-card-top">
+              <span class="metric-icon" aria-hidden="true">▤</span>
+              <span class="metric-change positive">+12.1%</span>
+            </div>
+            <p class="metric-label">Показы рекламы</p>
+            <strong>42.8M</strong>
+            <span class="metric-note">Rewarded, interstitial, banner</span>
+          </article>
+          <article class="metric-card accent-blue">
+            <div class="metric-card-top">
+              <span class="metric-icon" aria-hidden="true">$</span>
+              <span class="metric-change neutral">+4.8%</span>
+            </div>
+            <p class="metric-label">eCPM</p>
+            <strong>$4.31</strong>
+            <span class="metric-note">Средний по всем приложениям</span>
+          </article>
+          <article class="metric-card accent-red">
+            <div class="metric-card-top">
+              <span class="metric-icon" aria-hidden="true">◎</span>
+              <span class="metric-change positive">+8.6%</span>
+            </div>
+            <p class="metric-label">Активные пользователи</p>
+            <strong>1.28M</strong>
+            <span class="metric-note">MAU за последние 30 дней</span>
+          </article>
+          <article class="metric-card accent-purple">
+            <div class="metric-card-top">
+              <span class="metric-icon" aria-hidden="true">＋</span>
+              <span class="metric-change positive">+21.3%</span>
+            </div>
+            <p class="metric-label">Новые установки</p>
+            <strong>286K</strong>
+            <span class="metric-note">Organic и paid acquisition</span>
+          </article>
+          <article class="metric-card accent-cyan">
+            <div class="metric-card-top">
+              <span class="metric-icon" aria-hidden="true">₽</span>
+              <span class="metric-change warning">-3.2%</span>
+            </div>
+            <p class="metric-label">Доход на пользователя</p>
+            <strong>$0.144</strong>
+            <span class="metric-note">Ad revenue / active users</span>
+          </article>
+        </section>
+
+        <section class="work-grid">
+          <article class="panel performance-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Динамика</p>
+                <h2>Показы рекламы и доход по дням</h2>
+              </div>
+              <span class="status-pill good">eCPM: $4.31</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="performanceChart" width="760" height="300" aria-label="График показов рекламы и дохода"></canvas>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot impressions"></i> Показы</span>
+              <span><i class="legend-dot revenue"></i> Доход от рекламы</span>
+              <span>Пик дохода: $8.1K</span>
+            </div>
+          </article>
+
+          <article class="panel apps-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Портфель</p>
+                <h2>Приложения по рекламе</h2>
+              </div>
+              <button class="text-button" type="button">Все</button>
+            </div>
+            <div class="app-list" id="appList"></div>
+          </article>
+
+          <article class="panel sources-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">География</p>
+                <h2>Страны</h2>
+              </div>
+              <button class="icon-button" type="button" aria-label="Фильтр источников" title="Фильтр">≡</button>
+            </div>
+            <div class="source-list" id="countryList"></div>
+          </article>
+
+          <article class="panel revenue-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Форматы</p>
+                <h2>Доход по типу рекламы</h2>
+              </div>
+              <span class="status-pill watch">Banner ↓</span>
+            </div>
+            <div class="revenue-stack" style="--sub: 52%; --iap: 31%; --ads: 17%" aria-label="Структура дохода">
+              <span class="subscription">Rewarded</span>
+              <span class="iap">Interstitial</span>
+              <span class="ads">Banner</span>
+            </div>
+            <div class="revenue-stats">
+              <div>
+                <span>Rewarded</span>
+                <strong>$96.0K</strong>
+              </div>
+              <div>
+                <span>Interstitial</span>
+                <strong>$57.2K</strong>
+              </div>
+              <div>
+                <span>Banner</span>
+                <strong>$31.4K</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Мобильная навигация">
+        <a class="active" href="#" aria-current="page"><span>⌂</span>Обзор</a>
+        <a href="#"><span>▦</span>Apps</a>
+        <a href="#"><span>$</span>Доход</a>
+        <a href="#"><span>↗</span>Трафик</a>
+      </nav>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
