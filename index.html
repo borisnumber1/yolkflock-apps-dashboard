@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>YolkFlock Apps Dashboard</title>
+    <title>TINBO Apps Dashboard</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <div class="app-shell">
       <aside class="rail" aria-label="Основная навигация">
-        <a class="brand" href="#" aria-label="YolkFlock">
-          <span class="brand-mark">YF</span>
-          <span>YolkFlock</span>
+        <a class="brand" href="#" aria-label="TINBO Apps">
+          <span class="brand-mark">TB</span>
+          <span>TINBO</span>
         </a>
         <nav class="rail-nav">
           <a class="nav-item active" href="#" aria-current="page" title="Обзор">
@@ -39,8 +39,8 @@
       <main class="dashboard">
         <header class="topbar">
           <div>
-            <p class="eyebrow">YolkFlock Apps</p>
-            <h1>Реклама и аудитория</h1>
+            <p class="eyebrow">TINBO Apps</p>
+            <h1>Реклама, аудитория, рост</h1>
           </div>
           <div class="topbar-actions">
             <div class="segmented-control date-range" role="tablist" aria-label="Период">
@@ -51,61 +51,93 @@
           </div>
         </header>
 
-        <section class="summary-grid" aria-label="Ключевые показатели">
-          <article class="metric-card accent-green">
-            <div class="metric-card-top">
-              <span class="metric-icon" aria-hidden="true">↗</span>
-              <span class="metric-change positive">+18.4%</span>
+        <section class="metric-groups" aria-label="Ключевые показатели">
+          <section class="metric-group" aria-labelledby="audienceMetrics">
+            <div class="group-header">
+              <div>
+                <p class="eyebrow">Audience</p>
+                <h2 id="audienceMetrics">Установки и активность</h2>
+              </div>
+              <span class="status-pill good">Рост +12.8%</span>
             </div>
-            <p class="metric-label">Доход от рекламы</p>
-            <strong>$184.6K</strong>
-            <span class="metric-note">AdMob, Unity Ads, ironSource</span>
-          </article>
-          <article class="metric-card accent-amber">
-            <div class="metric-card-top">
-              <span class="metric-icon" aria-hidden="true">▤</span>
-              <span class="metric-change positive">+12.1%</span>
+            <div class="summary-grid compact">
+              <article class="metric-card accent-blue">
+                <div class="metric-card-top">
+                  <span class="metric-icon" aria-hidden="true">◎</span>
+                  <span class="metric-change positive">+8.6%</span>
+                </div>
+                <p class="metric-label">Активные пользователи</p>
+                <strong>1.28M</strong>
+                <span class="metric-note">MAU · 30 дней</span>
+              </article>
+              <article class="metric-card accent-purple">
+                <div class="metric-card-top">
+                  <span class="metric-icon" aria-hidden="true">＋</span>
+                  <span class="metric-change positive">+21.3%</span>
+                </div>
+                <p class="metric-label">Новые установки</p>
+                <strong>286K</strong>
+                <span class="metric-note">Organic + paid</span>
+              </article>
+              <article class="metric-card accent-cyan">
+                <div class="metric-card-top">
+                  <span class="metric-icon" aria-hidden="true">↻</span>
+                  <span class="metric-change neutral">D7</span>
+                </div>
+                <p class="metric-label">Ретеншн</p>
+                <strong>38.4%</strong>
+                <span class="metric-note">+2.1 п.п. к периоду</span>
+              </article>
             </div>
-            <p class="metric-label">Показы рекламы</p>
-            <strong>42.8M</strong>
-            <span class="metric-note">Rewarded, interstitial, banner</span>
-          </article>
-          <article class="metric-card accent-blue">
-            <div class="metric-card-top">
-              <span class="metric-icon" aria-hidden="true">$</span>
-              <span class="metric-change neutral">+4.8%</span>
+          </section>
+
+          <section class="metric-group" aria-labelledby="revenueMetrics">
+            <div class="group-header">
+              <div>
+                <p class="eyebrow">Revenue</p>
+                <h2 id="revenueMetrics">Доход и эффективность</h2>
+              </div>
+              <span class="status-pill watch">RPU -3.2%</span>
             </div>
-            <p class="metric-label">eCPM</p>
-            <strong>$4.31</strong>
-            <span class="metric-note">Средний по всем приложениям</span>
-          </article>
-          <article class="metric-card accent-red">
-            <div class="metric-card-top">
-              <span class="metric-icon" aria-hidden="true">◎</span>
-              <span class="metric-change positive">+8.6%</span>
+            <div class="summary-grid compact">
+              <article class="metric-card accent-green">
+                <div class="metric-card-top">
+                  <span class="metric-icon" aria-hidden="true">$</span>
+                  <span class="metric-change positive">+18.4%</span>
+                </div>
+                <p class="metric-label">Доход от рекламы</p>
+                <strong>$184.6K</strong>
+                <span class="metric-note">Ad networks total</span>
+              </article>
+              <article class="metric-card accent-amber">
+                <div class="metric-card-top">
+                  <span class="metric-icon" aria-hidden="true">▤</span>
+                  <span class="metric-change positive">+12.1%</span>
+                </div>
+                <p class="metric-label">Показы рекламы</p>
+                <strong>42.8M</strong>
+                <span class="metric-note">Rewarded · interstitial · banner</span>
+              </article>
+              <article class="metric-card accent-red">
+                <div class="metric-card-top">
+                  <span class="metric-icon" aria-hidden="true">%</span>
+                  <span class="metric-change neutral">+4.8%</span>
+                </div>
+                <p class="metric-label">eCPM</p>
+                <strong>$4.31</strong>
+                <span class="metric-note">Средний по apps</span>
+              </article>
+              <article class="metric-card accent-cyan">
+                <div class="metric-card-top">
+                  <span class="metric-icon" aria-hidden="true">₽</span>
+                  <span class="metric-change warning">-3.2%</span>
+                </div>
+                <p class="metric-label">Доход на пользователя</p>
+                <strong>$0.144</strong>
+                <span class="metric-note">Ad revenue / MAU</span>
+              </article>
             </div>
-            <p class="metric-label">Активные пользователи</p>
-            <strong>1.28M</strong>
-            <span class="metric-note">MAU за последние 30 дней</span>
-          </article>
-          <article class="metric-card accent-purple">
-            <div class="metric-card-top">
-              <span class="metric-icon" aria-hidden="true">＋</span>
-              <span class="metric-change positive">+21.3%</span>
-            </div>
-            <p class="metric-label">Новые установки</p>
-            <strong>286K</strong>
-            <span class="metric-note">Organic и paid acquisition</span>
-          </article>
-          <article class="metric-card accent-cyan">
-            <div class="metric-card-top">
-              <span class="metric-icon" aria-hidden="true">₽</span>
-              <span class="metric-change warning">-3.2%</span>
-            </div>
-            <p class="metric-label">Доход на пользователя</p>
-            <strong>$0.144</strong>
-            <span class="metric-note">Ad revenue / active users</span>
-          </article>
+          </section>
         </section>
 
         <section class="work-grid">
